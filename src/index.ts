@@ -9,6 +9,7 @@ import * as Devices from "./devices";
 import * as OIDC from "./oidc";
 import * as Webrtc from "./webrtc";
 import * as Releases from "./releases";
+import * as OtaProxy from "./ota-proxy";
 
 import { HttpError } from "./errors";
 import { authenticated, bearerToken } from "./auth";
@@ -126,6 +127,8 @@ app.get(
 const releaseSync = createReleaseSyncRunner({ prisma, s3Client }, { bucketName, baseUrl });
 
 app.get("/releases", Releases.Retrieve);
+app.get("/ota/releases", OtaProxy.RetrieveReleases);
+app.use("/ota/cdn", OtaProxy.RetrieveCdnArtifact);
 app.get(
   "/releases/system_recovery/latest",
   Releases.RetrieveLatestSystemRecovery,
